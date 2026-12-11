@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign-in complete | No Code Needed</title>
+<link rel="icon" href="../assets/ncn-logo.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="../assets/ncn-logo.png" alt="No Code Needed logo">
+  <a href="../">No Code Needed</a>
+</header>
+<h1 id="h">Sign-in complete</h1>
+<p id="msg">Copy the code below and paste it back into the tool on your computer. It works once and expires in a few minutes.</p>
+<div class="card"><code id="code" style="word-break:break-all;font-size:15px"></code></div>
+<p><button id="copy" style="font:600 16px 'DM Sans',sans-serif;padding:10px 18px;border-radius:999px;border:0;background:#111A2E;color:#F7F6F2;cursor:pointer">Copy code</button></p>
+<p class="muted">This page only displays what TikTok sent back in the address bar. It stores and sends nothing. See our <a href="../privacy.html">privacy policy</a>.</p>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const code = q.get("code"), err = q.get("error");
+const el = document.getElementById("code");
+if (code) { el.textContent = location.href; }
+else {
+  document.getElementById("h").textContent = "Sign-in not completed";
+  document.getElementById("msg").textContent = err ? ("TikTok returned: " + err + " " + (q.get("error_description") || "")) : "No sign-in code found.";
+  document.getElementById("copy").style.display = "none";
+}
+document.getElementById("copy").onclick = () => navigator.clipboard.writeText(el.textContent).then(() => {
+  document.getElementById("copy").textContent = "Copied";
+});
+</script>
+</body>
+</html>
